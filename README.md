@@ -20,5 +20,3 @@ attachment pre-placement at Strathmore University.
 - XAMPP
 
 ## Development Status
-
-Initial project setup completed.
