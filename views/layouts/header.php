@@ -29,6 +29,9 @@
     <link rel="stylesheet"
           href="assets/css/matching.css">
 
+    <link rel="stylesheet"
+          href="assets/css/applications.css">
+
 </head>
 
 <body>
@@ -43,16 +46,11 @@
 
             <div>
 
-                <span class="eyebrow">
-
-                    INTERNCONNECT
-
-                </span>
+                <span class="eyebrow">INTERNCONNECT</span>
 
                 <h3><?= e($pageTitle) ?></h3>
 
             </div>
-
 
             <div class="user-info">
 
@@ -68,7 +66,6 @@
 
                 </div>
 
-
                 <div>
 
                     <strong>
@@ -77,11 +74,7 @@
 
                     </strong>
 
-                    <small>
-
-                        <?= e($roleLabel) ?>
-
-                    </small>
+                    <small><?= e($roleLabel) ?></small>
 
                 </div>
 

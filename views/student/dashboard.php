@@ -1,129 +1,83 @@
 
 <?php
 
-// Restrict access to students only
 requireRole('student');
 
 $pageTitle = 'Student Dashboard';
+
 $roleLabel = 'Student';
 
-$userId = $_SESSION['user_id'];
+$page = 'dashboard';
 
+$heroColour = 'sage';
 
-// Count available attachment opportunities
-$stmt = $pdo->query(
-    "SELECT COUNT(*)
-     FROM opportunities o
-     JOIN host_organisations h
-     ON o.organisation_id = h.organisation_id
-     WHERE o.status = 'Published'
-     AND h.verification_status = 'Verified'
-     AND o.application_deadline >= CURDATE()"
+$heroEyebrow = 'YOUR FUTURE STARTS HERE';
+
+$heroDescription =
+    'Discover opportunities, explore your matches and track your attachment applications.';
+
+$availableOpportunities = count(
+    $opportunityModel->searchPublished()
 );
 
-$opportunityCount = $stmt->fetchColumn();
+$studentApplications =
+    $applicationModel->studentApplications(
+        $_SESSION['user_id']
+    );
 
-
-// Count the student's applications
-$stmt = $pdo->prepare(
-    "SELECT COUNT(*)
-     FROM applications a
-     JOIN students s
-     ON a.student_id = s.student_id
-     WHERE s.user_id = ?"
+$dashboardCounts = applicationCounts(
+    $studentApplications
 );
 
-$stmt->execute([$userId]);
+$dashboardStats = [
 
-$applicationCount = $stmt->fetchColumn();
+    [
+        'label' => 'Available opportunities',
+        'value' => $availableOpportunities
+    ],
 
+    [
+        'label' => 'My applications',
+        'value' => count($studentApplications)
+    ],
 
-// Count accepted applications
-$stmt = $pdo->prepare(
-    "SELECT COUNT(*)
-     FROM applications a
-     JOIN students s
-     ON a.student_id = s.student_id
-     WHERE s.user_id = ?
-     AND a.status = 'Accepted'"
-);
+    [
+        'label' => 'Under review',
+        'value' => $dashboardCounts['Under Review']
+    ],
 
-$stmt->execute([$userId]);
+    [
+        'label' => 'Accepted applications',
+        'value' => $dashboardCounts['Accepted']
+    ]
+];
 
-$acceptedCount = $stmt->fetchColumn();
+$quickLinks = [
 
+    [
+        'page' => 'student-profile',
+        'title' => 'My Profile',
+        'description' => 'Keep your student information up to date.'
+    ],
 
-// Load shared header and sidebar
-require __DIR__ . '/../layouts/header.php';
+    [
+        'page' => 'student-opportunities',
+        'title' => 'Explore Opportunities',
+        'description' => 'Discover available attachment opportunities.'
+    ],
 
-?>
+    [
+        'page' => 'student-matches',
+        'title' => 'My Matches',
+        'description' => 'Understand how opportunities match your profile.'
+    ],
 
-<!-- Welcome banner -->
+    [
+        'page' => 'student-applications',
+        'title' => 'My Applications',
+        'description' => 'Track your applications and decisions.'
+    ]
+];
 
-<section class="hero sage">
-
-    <span class="eyebrow">
-        YOUR CAREER JOURNEY
-    </span>
-
-    <h1>Ready for your next chapter?</h1>
-
-    <p>
-        Discover industrial attachment opportunities,
-        understand your fit and take your first step
-        towards your career.
-    </p>
-
-</section>
-
-
-<!-- Dashboard statistics -->
-
-<div class="stats-grid">
-
-    <div class="stat-card">
-
-        <span>Available opportunities</span>
-
-        <h2><?= e($opportunityCount) ?></h2>
-
-    </div>
-
-    <div class="stat-card">
-
-        <span>My applications</span>
-
-        <h2><?= e($applicationCount) ?></h2>
-
-    </div>
-
-    <div class="stat-card">
-
-        <span>Accepted applications</span>
-
-        <h2><?= e($acceptedCount) ?></h2>
-
-    </div>
-
-</div>
-
-
-<!-- Getting started section -->
-
-<section class="panel">
-
-    <h3>Let's get you started</h3>
-
-    <p class="muted">
-        Complete your student profile with your programme,
-        skills, availability and preferred location.
-        This information will help InternConnect identify
-        relevant attachment opportunities.
-    </p>
-
-</section>
-
-
-<!-- Shared footer -->
-
-<?php require __DIR__ . '/../layouts/footer.php'; ?>
+require __DIR__
+    . '/../layouts/application-dashboard.php';

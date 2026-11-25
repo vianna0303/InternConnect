@@ -20,6 +20,9 @@ require_once __DIR__
 require_once __DIR__
     . '/../app/helpers/opportunities.php';
 
+require_once __DIR__
+    . '/../app/helpers/applications.php';
+
 
 // Models
 
@@ -37,6 +40,9 @@ require_once __DIR__
 
 require_once __DIR__
     . '/../app/models/Verification.php';
+
+require_once __DIR__
+    . '/../app/models/Application.php';
 
 
 // Services
@@ -61,6 +67,9 @@ require_once __DIR__
 
 require_once __DIR__
     . '/../app/controllers/MatchingController.php';
+
+require_once __DIR__
+    . '/../app/controllers/ApplicationController.php';
 
 
 // Middleware
@@ -87,6 +96,8 @@ $organisationModel = new Organisation($pdo);
 $opportunityModel = new Opportunity($pdo);
 
 $verificationModel = new Verification($pdo);
+
+$applicationModel = new Application($pdo);
 
 
 // Initialise services
@@ -115,6 +126,10 @@ $verificationController = new VerificationController(
 $matchingController = new MatchingController(
     $matchingService,
     $opportunityModel
+);
+
+$applicationController = new ApplicationController(
+    $applicationModel
 );
 
 
@@ -205,17 +220,13 @@ switch ($page) {
 
         $dashboards = [
 
-            'student' =>
-                'student/dashboard.php',
+            'student' => 'student/dashboard.php',
 
-            'organisation' =>
-                'organisation/dashboard.php',
+            'organisation' => 'organisation/dashboard.php',
 
-            'cds' =>
-                'cds/dashboard.php',
+            'cds' => 'cds/dashboard.php',
 
-            'admin' =>
-                'admin/dashboard.php'
+            'admin' => 'admin/dashboard.php'
         ];
 
         $role = $_SESSION['role'];
@@ -314,7 +325,7 @@ switch ($page) {
         break;
 
 
-    // Student explainable matching
+    // Explainable matching
 
     case 'student-matches':
 
@@ -332,6 +343,61 @@ switch ($page) {
         requireLogin();
 
         $opportunityController->details();
+
+        break;
+
+
+    // Student application submission
+
+    case 'student-apply':
+
+        requireRole('student');
+
+        $applicationController->apply();
+
+        break;
+
+
+    // Student application tracking
+
+    case 'student-applications':
+
+        requireRole('student');
+
+        $applicationController->studentList();
+
+        break;
+
+
+    // Organisation application management
+
+    case 'organisation-applications':
+
+        requireRole('organisation');
+
+        $applicationController->organisationList();
+
+        break;
+
+
+    // Individual applicant review
+
+    case 'applicant':
+
+        requireRole('organisation');
+
+        $applicationController->applicant();
+
+        break;
+
+
+    // CDS placement summaries
+
+    case 'cds-summaries':
+
+        requireRole('cds');
+
+        $applicationController->summaries();
 
         break;
 

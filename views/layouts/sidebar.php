@@ -14,7 +14,10 @@ $navigation = [
             'Explore Opportunities',
 
         'student-matches' =>
-            'My Matches'
+            'My Matches',
+
+        'student-applications' =>
+            'My Applications'
     ],
 
     'organisation' => [
@@ -23,7 +26,10 @@ $navigation = [
             'Organisation Profile',
 
         'organisation-opportunities' =>
-            'My Opportunities'
+            'My Opportunities',
+
+        'organisation-applications' =>
+            'Manage Applications'
     ],
 
     'cds' => [
@@ -32,15 +38,16 @@ $navigation = [
             'Organisation Verification',
 
         'cds-opportunities' =>
-            'Opportunity Verification'
+            'Opportunity Verification',
+
+        'cds-summaries' =>
+            'Placement Summaries'
     ],
 
     'admin' => []
 ];
 
-
 $activePage = $page;
-
 
 if (in_array(
     $page,
@@ -51,12 +58,31 @@ if (in_array(
     $activePage = 'organisation-opportunities';
 }
 
-
 if ($page === 'opportunity-details') {
 
-    $activePage = $role === 'student'
-        ? 'student-opportunities'
-        : 'organisation-opportunities';
+    $detailRoutes = [
+
+        'student' => 'student-opportunities',
+
+        'organisation' => 'organisation-opportunities',
+
+        'cds' => 'cds-opportunities',
+
+        'admin' => 'dashboard'
+    ];
+
+    $activePage = $detailRoutes[$role]
+        ?? 'dashboard';
+}
+
+if ($page === 'student-apply') {
+
+    $activePage = 'student-opportunities';
+}
+
+if ($page === 'applicant') {
+
+    $activePage = 'organisation-applications';
 }
 
 ?>
@@ -72,20 +98,17 @@ if ($page === 'opportunity-details') {
 
     </div>
 
-
     <p class="sidebar-caption">
 
         FROM CAMPUS TO CAREER
 
     </p>
 
-
     <span class="menu-heading">
 
         WORKSPACE
 
     </span>
-
 
     <nav>
 
@@ -97,7 +120,6 @@ if ($page === 'opportunity-details') {
             Overview
 
         </a>
-
 
         <?php foreach (
             $navigation[$role] ?? []
@@ -117,15 +139,9 @@ if ($page === 'opportunity-details') {
 
     </nav>
 
-
     <div class="sidebar-bottom">
 
-        <p>
-
-            <?= e($roleLabel) ?> workspace
-
-        </p>
-
+        <p><?= e($roleLabel) ?> workspace</p>
 
         <form method="POST"
               action="index.php?page=logout">

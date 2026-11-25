@@ -1,184 +1,107 @@
 
 <?php
 
-// Restrict access to administrators only
 requireRole('admin');
 
 $pageTitle = 'Admin Dashboard';
+
 $roleLabel = 'Administrator';
 
+$page = 'dashboard';
 
-// Count all registered users
-$stmt = $pdo->query(
-    "SELECT COUNT(*)
-     FROM users"
-);
+$heroColour = 'rose';
 
-$totalUsers = $stmt->fetchColumn();
+$heroEyebrow = 'SYSTEM ADMINISTRATION';
 
+$heroDescription =
+    'Maintain oversight of InternConnect users and overall system activity.';
 
-// Count active accounts
-$stmt = $pdo->query(
+$totalUsers = $pdo->query(
+    "SELECT COUNT(*) FROM users"
+)->fetchColumn();
+
+$activeUsers = $pdo->query(
     "SELECT COUNT(*)
      FROM users
      WHERE is_active = 1"
-);
+)->fetchColumn();
 
-$activeUsers = $stmt->fetchColumn();
-
-
-// Count inactive accounts
-$stmt = $pdo->query(
+$cdsAccounts = $pdo->query(
     "SELECT COUNT(*)
      FROM users
-     WHERE is_active = 0"
-);
+     WHERE role = 'cds'"
+)->fetchColumn();
 
-$inactiveUsers = $stmt->fetchColumn();
-
-
-// Count users according to their roles
-$stmt = $pdo->query(
-    "SELECT role, COUNT(*) AS total
+$totalStudents = $pdo->query(
+    "SELECT COUNT(*)
      FROM users
-     GROUP BY role"
+     WHERE role = 'student'"
+)->fetchColumn();
+
+$totalOrganisations = $pdo->query(
+    "SELECT COUNT(*)
+     FROM users
+     WHERE role = 'organisation'"
+)->fetchColumn();
+
+$totalApplications = $pdo->query(
+    "SELECT COUNT(*) FROM applications"
+)->fetchColumn();
+
+$statusRows = $pdo->query(
+    "SELECT status, COUNT(*) AS total
+     FROM applications
+     GROUP BY status"
+)->fetchAll();
+
+$dashboardCounts = array_fill_keys(
+    applicationStatuses(),
+    0
 );
 
-$roleCounts = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+foreach ($statusRows as $row) {
 
+    if (isset($dashboardCounts[$row['status']])) {
 
-// Load shared header and sidebar
-require __DIR__ . '/../layouts/header.php';
+        $dashboardCounts[$row['status']] =
+            (int) $row['total'];
+    }
+}
 
-?>
+$dashboardStats = [
 
-<!-- Welcome banner -->
+    [
+        'label' => 'Total users',
+        'value' => $totalUsers
+    ],
 
-<section class="hero rose">
+    [
+        'label' => 'Active users',
+        'value' => $activeUsers
+    ],
 
-    <span class="eyebrow">
-        SYSTEM ADMINISTRATION
-    </span>
+    [
+        'label' => 'CDS accounts',
+        'value' => $cdsAccounts
+    ],
 
-    <h1>Keeping InternConnect connected.</h1>
+    [
+        'label' => 'Registered students',
+        'value' => $totalStudents
+    ],
 
-    <p>
-        Manage user accounts, authorised access
-        and the administration of the InternConnect
-        platform.
-    </p>
+    [
+        'label' => 'Registered organisations',
+        'value' => $totalOrganisations
+    ],
 
-</section>
+    [
+        'label' => 'Total applications',
+        'value' => $totalApplications
+    ]
+];
 
+$quickLinks = [];
 
-<!-- Account statistics -->
-
-<div class="stats-grid">
-
-    <div class="stat-card">
-
-        <span>Total users</span>
-
-        <h2><?= e($totalUsers) ?></h2>
-
-    </div>
-
-    <div class="stat-card">
-
-        <span>Active accounts</span>
-
-        <h2><?= e($activeUsers) ?></h2>
-
-    </div>
-
-    <div class="stat-card">
-
-        <span>Inactive accounts</span>
-
-        <h2><?= e($inactiveUsers) ?></h2>
-
-    </div>
-
-</div>
-
-
-<!-- User account overview -->
-
-<section class="panel">
-
-    <h3>User account overview</h3>
-
-    <p class="muted">
-
-        Distribution of registered accounts
-        according to their system roles.
-
-    </p>
-
-    <div class="stats-grid">
-
-        <div class="stat-card">
-
-            <span>Students</span>
-
-            <h2>
-                <?= e($roleCounts['student'] ?? 0) ?>
-            </h2>
-
-        </div>
-
-        <div class="stat-card">
-
-            <span>Host Organisations</span>
-
-            <h2>
-                <?= e($roleCounts['organisation'] ?? 0) ?>
-            </h2>
-
-        </div>
-
-        <div class="stat-card">
-
-            <span>CDS Officers</span>
-
-            <h2>
-                <?= e($roleCounts['cds'] ?? 0) ?>
-            </h2>
-
-        </div>
-
-        <div class="stat-card">
-
-            <span>Administrators</span>
-
-            <h2>
-                <?= e($roleCounts['admin'] ?? 0) ?>
-            </h2>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- Account management information -->
-
-<section class="panel">
-
-    <h3>Account management</h3>
-
-    <p class="muted">
-
-        Manage user account access, activate or deactivate
-        accounts and create authorised Career Development
-        Services accounts.
-
-    </p>
-
-</section>
-
-
-<!-- Shared footer -->
-
-<?php require __DIR__ . '/../layouts/footer.php'; ?>
+require __DIR__
+    . '/../layouts/application-dashboard.php';

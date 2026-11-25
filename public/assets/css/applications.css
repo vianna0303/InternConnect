@@ -1,0 +1,543 @@
+
+/* ======================================
+   INTERNCONNECT
+   Application Management and Tracking
+====================================== */
+
+
+/* 1. Application summary cards */
+
+.application-summary-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.application-summary-card {
+    padding: 22px;
+    border-radius: 16px;
+}
+
+.application-summary-card span {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.application-summary-card strong {
+    display: block;
+    font-size: 34px;
+    line-height: 1.3;
+    margin-top: 10px;
+}
+
+
+/* 2. Application status colours */
+
+.application-submitted {
+    background: #E9EAE6;
+    color: #59635D;
+}
+
+.application-review {
+    background: var(--lavender);
+    color: #624477;
+}
+
+.application-accepted {
+    background: var(--sage);
+    color: #285C3F;
+}
+
+.application-rejected {
+    background: #F8DEDE;
+    color: #8C3333;
+}
+
+.application-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* 3. Application filters */
+
+.application-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 18px 0 24px;
+}
+
+.application-filter {
+    display: inline-block;
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    border-radius: 30px;
+    padding: 9px 16px;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.application-filter:hover {
+    background: var(--sage);
+}
+
+.application-filter.selected {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+
+/* 4. Application cards */
+
+.application-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.application-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.application-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.application-card-heading h3 {
+    color: var(--primary);
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+.application-card-heading p {
+    margin-bottom: 0;
+}
+
+.application-meta {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 20px;
+}
+
+.application-meta span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.application-meta strong {
+    font-size: 13px;
+    color: var(--primary);
+}
+
+.application-message {
+    border-top: 1px solid var(--border);
+    margin-top: 18px;
+    padding-top: 16px;
+}
+
+.application-message summary {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.application-message p,
+.application-message-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+
+/* 5. Application progress indicator */
+
+.application-progress {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 20px 0 8px;
+    max-width: 560px;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 76px;
+}
+
+.progress-circle {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #E9EAE6;
+    color: #718078;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.progress-complete {
+    background: var(--sage);
+    color: var(--primary);
+}
+
+.progress-rejected {
+    background: #F8DEDE;
+    color: #8C3333;
+}
+
+.progress-line {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    margin-top: 16px;
+    border-radius: 3px;
+}
+
+.progress-line-complete {
+    background: #78A68B;
+}
+
+.progress-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+}
+
+
+/* 6. Application form */
+
+.application-form-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.7fr)
+        minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.application-form-panel textarea {
+    min-height: 200px;
+    line-height: 1.7;
+}
+
+.application-logo {
+    display: block;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 16px;
+}
+
+.empty-state .application-logo {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.application-opportunity .eyebrow {
+    color: var(--muted);
+}
+
+.application-opportunity h3 {
+    margin: 8px 0;
+}
+
+.application-facts {
+    margin: 20px 0;
+}
+
+.application-facts dt {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 16px;
+}
+
+.application-facts dd {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--primary);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.application-note {
+    background: var(--sage);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 18px 0;
+    font-size: 13px;
+    color: var(--primary);
+}
+
+.application-note p {
+    margin: 5px 0;
+}
+
+.application-note a {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+
+/* 7. Application callout */
+
+.application-callout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 26px;
+    margin: 24px 0;
+    border-radius: 18px;
+    background: var(--sage);
+    color: var(--primary);
+}
+
+.application-callout h3 {
+    margin: 6px 0;
+    font-size: 22px;
+}
+
+.application-callout p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+
+/* 8. Organisation decision controls */
+
+.application-action {
+    width: 100%;
+    margin: 7px 0;
+}
+
+.btn-reject {
+    background: #F8DEDE;
+    color: #8C3333;
+}
+
+.btn-reject:hover {
+    background: #EFCACA;
+    color: #8C3333;
+}
+
+.btn-small {
+    font-size: 12px;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+
+/* 9. Application tables */
+
+.application-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.application-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.application-table th {
+    padding: 13px;
+    background: var(--ivory);
+    color: var(--primary);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.application-table td {
+    padding: 15px 13px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.application-table td small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.application-table tbody tr:hover {
+    background: #FAFBF8;
+}
+
+
+/* 10. CDS summary chart */
+
+.application-chart-row {
+    margin: 18px 0;
+}
+
+.application-chart-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.application-chart-track {
+    background: var(--ivory);
+    height: 15px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.application-chart-fill {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.application-chart-fill.application-submitted {
+    background: #A7B0A9;
+}
+
+.application-chart-fill.application-review {
+    background: #B99ACB;
+}
+
+.application-chart-fill.application-accepted {
+    background: #78A68B;
+}
+
+.application-chart-fill.application-rejected {
+    background: #D99B9B;
+}
+
+
+/* 11. Dashboard quick links */
+
+.dashboard-quick-links {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dashboard-quick-link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+    transition: background 0.2s;
+}
+
+.dashboard-quick-link:hover {
+    background: var(--sage);
+}
+
+.dashboard-quick-link strong {
+    color: var(--primary);
+}
+
+.dashboard-quick-link span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.dashboard-quick-link small {
+    color: var(--primary);
+    font-weight: bold;
+    margin-top: auto;
+}
+
+.stat-card h2 {
+    overflow-wrap: anywhere;
+}
+
+
+/* 12. Responsive layout */
+
+@media (max-width: 1050px) {
+
+    .application-summary-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .application-form-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .application-summary-grid {
+        gap: 10px;
+    }
+
+    .application-summary-card {
+        padding: 16px;
+    }
+
+    .application-summary-card strong {
+        font-size: 28px;
+    }
+
+    .application-card {
+        padding: 16px;
+    }
+
+    .application-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .application-callout {
+        padding: 20px;
+    }
+
+    .application-callout .btn {
+        width: 100%;
+    }
+
+    .dashboard-quick-links {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-step {
+        min-width: 65px;
+    }
+
+    .progress-label {
+        font-size: 10px;
+    }
+
+}
