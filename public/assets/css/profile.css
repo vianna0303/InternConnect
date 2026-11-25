@@ -1,0 +1,265 @@
+
+/* ======================================
+   INTERNCONNECT
+   Campus to Career
+   Profile Stylesheet
+====================================== */
+
+
+/* ======================================
+   1. PROFILE PANELS
+====================================== */
+
+.profile-panel {
+    margin-top: 24px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.section-heading h3 {
+    margin: 0 0 3px;
+}
+
+.section-heading p {
+    margin: 0;
+}
+
+.section-number {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: var(--sage);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.peach-number {
+    background: var(--peach);
+}
+
+
+/* ======================================
+   2. FORM LAYOUT
+====================================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 22px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.field-hint {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+input[readonly],
+input:disabled,
+textarea:disabled,
+select:disabled {
+    background: #F1F3EF;
+    color: #718078;
+    cursor: not-allowed;
+}
+
+.profile-panel textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+
+/* ======================================
+   3. SKILLS SELECTION
+====================================== */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.skill-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--ivory);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: normal;
+    transition: background 0.2s,
+                border-color 0.2s;
+}
+
+.skill-option:hover {
+    border-color: var(--primary);
+}
+
+.skill-option input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+}
+
+.skill-option:has(input:checked) {
+    background: var(--sage);
+    border-color: #A8BFA8;
+}
+
+.skill-option input:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* ======================================
+   4. INFORMATION MESSAGES
+====================================== */
+
+.info-note {
+    background: var(--lavender);
+    color: var(--primary);
+    border-radius: 10px;
+    padding: 15px 18px;
+    font-size: 13px;
+    margin: 18px 0;
+}
+
+
+/* ======================================
+   5. VERIFICATION STATUS
+====================================== */
+
+.verification-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.verification-heading h3 {
+    margin: 0;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-draft {
+    background: #ECEEEA;
+    color: #526057;
+}
+
+.status-pending {
+    background: var(--lavender);
+    color: #624477;
+}
+
+.status-verified {
+    background: var(--sage);
+    color: var(--primary);
+}
+
+.status-rejected {
+    background: #F8DEDE;
+    color: #8C3333;
+}
+
+
+/* ======================================
+   6. FORM BUTTONS
+====================================== */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.form-actions > .muted {
+    margin-right: auto;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--sage);
+}
+
+
+/* ======================================
+   7. RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 750px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .skills-grid {
+        grid-template-columns:
+            repeat(auto-fit, minmax(130px, 1fr));
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .verification-heading {
+        align-items: flex-start;
+    }
+
+    .section-heading {
+        gap: 10px;
+    }
+
+}

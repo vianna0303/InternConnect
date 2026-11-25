@@ -20,6 +20,9 @@
     <!-- Dashboard stylesheet -->
     <link rel="stylesheet" href="assets/css/dashboard.css">
 
+    <!-- Profile stylesheet -->
+    <link rel="stylesheet" href="assets/css/profile.css">
+
 </head>
 
 <body>
@@ -32,6 +35,7 @@
     <main class="main-content">
 
         <!-- Dashboard header -->
+
         <header class="topbar">
 
             <div>
@@ -44,13 +48,15 @@
 
             </div>
 
+
             <!-- Logged-in user information -->
+
             <div class="user-info">
 
                 <div class="avatar">
 
                     <?= e(strtoupper(
-                        substr($_SESSION['name'], 0, 1)
+                        mb_substr($_SESSION['name'], 0, 1)
                     )) ?>
 
                 </div>
@@ -58,11 +64,15 @@
                 <div>
 
                     <strong>
+
                         <?= e($_SESSION['name']) ?>
+
                     </strong>
 
                     <small>
+
                         <?= e($roleLabel) ?>
+
                     </small>
 
                 </div>
