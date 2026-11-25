@@ -4,7 +4,25 @@
 requireLogin();
 
 $pageTitle = 'Opportunity Details';
+
 $page = 'opportunity-details';
+
+$isStudent = $_SESSION['role'] === 'student';
+
+
+// Calculate matching results only for students.
+
+if ($isStudent) {
+
+    $matchingService = new MatchingService(
+        Database::connect()
+    );
+
+    $match = $matchingService->matchOne(
+        $_SESSION['user_id'],
+        $opportunity
+    );
+}
 
 require __DIR__ . '/header.php';
 
@@ -18,12 +36,14 @@ require __DIR__ . '/header.php';
 </a>
 
 
-<section class="hero <?= $_SESSION['role'] === 'student'
+<section class="hero <?= $isStudent
     ? 'sage'
     : 'peach' ?>">
 
     <span class="eyebrow">
+
         INDUSTRIAL ATTACHMENT OPPORTUNITY
+
     </span>
 
     <h1><?= e($opportunity['title']) ?></h1>
@@ -31,13 +51,17 @@ require __DIR__ . '/header.php';
     <p>
 
         <?= e($opportunity['organisation_name']) ?>
+
         &middot;
+
         <?= e($opportunity['location']) ?>
 
     </p>
 
 </section>
 
+
+<!-- Opportunity overview -->
 
 <section class="panel profile-panel">
 
@@ -63,7 +87,9 @@ require __DIR__ . '/header.php';
             <span>Required programme</span>
 
             <strong>
+
                 <?= e($opportunity['required_programme']) ?>
+
             </strong>
 
         </div>
@@ -74,7 +100,9 @@ require __DIR__ . '/header.php';
             <span>Attachment location</span>
 
             <strong>
+
                 <?= e($opportunity['location']) ?>
+
             </strong>
 
         </div>
@@ -85,9 +113,11 @@ require __DIR__ . '/header.php';
             <span>Attachment start date</span>
 
             <strong>
+
                 <?= e(formatDate(
                     $opportunity['start_date']
                 )) ?>
+
             </strong>
 
         </div>
@@ -98,9 +128,11 @@ require __DIR__ . '/header.php';
             <span>Attachment end date</span>
 
             <strong>
+
                 <?= e(formatDate(
                     $opportunity['end_date']
                 )) ?>
+
             </strong>
 
         </div>
@@ -111,9 +143,11 @@ require __DIR__ . '/header.php';
             <span>Application deadline</span>
 
             <strong>
+
                 <?= e(formatDate(
                     $opportunity['application_deadline']
                 )) ?>
+
             </strong>
 
         </div>
@@ -122,6 +156,65 @@ require __DIR__ . '/header.php';
 
 </section>
 
+
+<!-- Personalised student matching explanation -->
+
+<?php if ($isStudent): ?>
+
+    <section class="panel profile-panel">
+
+        <div class="section-heading">
+
+            <div class="section-number">
+
+                ✓
+
+            </div>
+
+            <div>
+
+                <h3>Your personalised match</h3>
+
+                <p class="muted">
+
+                    See how this opportunity aligns
+                    with your student profile.
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <?php require __DIR__
+            . '/match-explanation.php'; ?>
+
+
+        <div class="form-actions">
+
+            <a class="btn btn-outline"
+               href="index.php?page=student-profile">
+
+                Update my profile
+
+            </a>
+
+            <a class="btn"
+               href="index.php?page=student-matches">
+
+                View all my matches
+
+            </a>
+
+        </div>
+
+    </section>
+
+<?php endif; ?>
+
+
+<!-- Opportunity description -->
 
 <section class="panel profile-panel">
 
@@ -136,6 +229,8 @@ require __DIR__ . '/header.php';
 </section>
 
 
+<!-- Required skills -->
+
 <section class="panel profile-panel">
 
     <h3>Required skills</h3>
@@ -149,6 +244,7 @@ require __DIR__ . '/header.php';
             <span><?= e($skill) ?></span>
 
         <?php endforeach; ?>
+
 
         <?php if (empty($opportunity['skills'])): ?>
 
@@ -165,6 +261,8 @@ require __DIR__ . '/header.php';
 </section>
 
 
+<!-- Organisation editing -->
+
 <?php if (
     $_SESSION['role'] === 'organisation'
     && in_array(
@@ -177,7 +275,9 @@ require __DIR__ . '/header.php';
     <div class="form-actions">
 
         <a class="btn"
-           href="index.php?page=opportunity-edit&id=<?= e($opportunity['opportunity_id']) ?>">
+           href="index.php?page=opportunity-edit&id=<?= e(
+               $opportunity['opportunity_id']
+           ) ?>">
 
             Edit opportunity
 

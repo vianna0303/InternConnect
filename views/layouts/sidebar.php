@@ -7,10 +7,14 @@ $navigation = [
 
     'student' => [
 
-        'student-profile' => 'My Profile',
+        'student-profile' =>
+            'My Profile',
 
         'student-opportunities' =>
-            'Explore Opportunities'
+            'Explore Opportunities',
+
+        'student-matches' =>
+            'My Matches'
     ],
 
     'organisation' => [
@@ -34,7 +38,9 @@ $navigation = [
     'admin' => []
 ];
 
+
 $activePage = $page;
+
 
 if (in_array(
     $page,
@@ -44,6 +50,7 @@ if (in_array(
 
     $activePage = 'organisation-opportunities';
 }
+
 
 if ($page === 'opportunity-details') {
 

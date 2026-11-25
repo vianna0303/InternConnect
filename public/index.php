@@ -6,7 +6,7 @@ session_start();
 date_default_timezone_set('Africa/Nairobi');
 
 
-// Database connection
+// Database configuration
 
 require_once __DIR__
     . '/../app/config/database.php';
@@ -39,6 +39,12 @@ require_once __DIR__
     . '/../app/models/Verification.php';
 
 
+// Services
+
+require_once __DIR__
+    . '/../app/services/MatchingService.php';
+
+
 // Controllers
 
 require_once __DIR__
@@ -53,6 +59,9 @@ require_once __DIR__
 require_once __DIR__
     . '/../app/controllers/VerificationController.php';
 
+require_once __DIR__
+    . '/../app/controllers/MatchingController.php';
+
 
 // Middleware
 
@@ -64,7 +73,6 @@ require_once __DIR__
 
 $pdo = Database::connect();
 
-// Keep database date comparisons in Kenya time
 $pdo->exec("SET time_zone = '+03:00'");
 
 
@@ -79,6 +87,11 @@ $organisationModel = new Organisation($pdo);
 $opportunityModel = new Opportunity($pdo);
 
 $verificationModel = new Verification($pdo);
+
+
+// Initialise services
+
+$matchingService = new MatchingService($pdo);
 
 
 // Initialise controllers
@@ -99,6 +112,11 @@ $verificationController = new VerificationController(
     $opportunityModel
 );
 
+$matchingController = new MatchingController(
+    $matchingService,
+    $opportunityModel
+);
+
 
 // Determine requested page
 
@@ -114,7 +132,7 @@ if (!is_string($page)) {
 $error = '';
 
 
-// Confirm account remains active
+// Confirm logged-in account remains active
 
 if (!empty($_SESSION['user_id'])) {
 
@@ -179,7 +197,7 @@ switch ($page) {
         break;
 
 
-    // Dashboards
+    // Four role-based dashboards
 
     case 'dashboard':
 
@@ -285,13 +303,24 @@ switch ($page) {
         break;
 
 
-    // Student discovery
+    // Student opportunity discovery
 
     case 'student-opportunities':
 
         requireRole('student');
 
         $opportunityController->studentList();
+
+        break;
+
+
+    // Student explainable matching
+
+    case 'student-matches':
+
+        requireRole('student');
+
+        $matchingController->index();
 
         break;
 
@@ -323,7 +352,7 @@ switch ($page) {
         break;
 
 
-    // Unknown route
+    // Unknown page
 
     default:
 

@@ -26,6 +26,9 @@
     <link rel="stylesheet"
           href="assets/css/opportunities.css">
 
+    <link rel="stylesheet"
+          href="assets/css/matching.css">
+
 </head>
 
 <body>

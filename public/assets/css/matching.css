@@ -1,0 +1,383 @@
+
+/* ======================================
+   INTERNCONNECT
+   Campus to Career
+   Explainable Matching Stylesheet
+====================================== */
+
+
+/* 1. Matching summary */
+
+.match-summary-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.match-summary-card {
+    padding: 24px;
+    border-radius: 18px;
+    color: var(--primary);
+}
+
+.summary-full {
+    background: var(--sage);
+}
+
+.summary-partial {
+    background: var(--lavender);
+}
+
+.summary-none {
+    background: var(--peach);
+}
+
+.summary-label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.match-summary-card strong {
+    display: block;
+    font-size: 38px;
+    line-height: 1.3;
+    margin: 10px 0;
+}
+
+.match-summary-card p {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+
+/* 2. Matching information */
+
+.match-information {
+    margin-bottom: 25px;
+}
+
+.match-information h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.match-criteria-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.match-criteria-tags span {
+    padding: 7px 14px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    font-size: 12px;
+    color: var(--primary);
+}
+
+
+/* 3. Profile notification */
+
+.match-profile-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.match-profile-note p {
+    margin: 5px 0 0;
+    font-size: 13px;
+}
+
+
+/* 4. Match filters */
+
+.match-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 24px;
+}
+
+.match-filter {
+    display: inline-block;
+    padding: 9px 17px;
+    border-radius: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    font-size: 13px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.match-filter:hover {
+    background: var(--sage);
+}
+
+.match-filter.selected {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+
+/* 5. Matching opportunity cards */
+
+.matching-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.matching-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    transition: box-shadow 0.2s;
+}
+
+.matching-card:hover {
+    box-shadow:
+        0 8px 24px rgba(35, 72, 61, 0.07);
+}
+
+.matching-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.matching-card-top .opportunity-icon {
+    flex-shrink: 0;
+}
+
+.matching-card-title {
+    min-width: 0;
+}
+
+.matching-card-title h3 {
+    color: var(--primary);
+    font-size: 19px;
+    line-height: 1.4;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.matching-card-title p {
+    margin-bottom: 4px;
+}
+
+
+/* 6. Matching explanation */
+
+.match-explanation {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin: 12px 0 20px;
+}
+
+.match-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.match-heading h4 {
+    color: var(--primary);
+    font-size: 15px;
+    margin: 0;
+}
+
+
+/* 7. Overall matching classification */
+
+.match-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.match-full {
+    background: var(--sage);
+    color: var(--primary);
+}
+
+.match-partial {
+    background: var(--lavender);
+    color: #624477;
+}
+
+.match-none {
+    background: var(--peach);
+    color: #744B37;
+}
+
+
+/* 8. Individual matching criteria */
+
+.criterion-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+}
+
+.criterion-icon {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.criterion-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.criterion-content strong {
+    display: block;
+    color: var(--primary);
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.criterion-content p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.criterion-status {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.criterion-met {
+    background: #DDE9D9;
+    color: #285C3F;
+}
+
+.criterion-not-met {
+    background: #F8DEDE;
+    color: #8C3333;
+}
+
+.criterion-unknown {
+    background: #E9EAE6;
+    color: #59635D;
+}
+
+
+/* 9. Matching disclaimer */
+
+.match-disclaimer {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin: 0;
+}
+
+
+/* 10. Matching card footer */
+
+.matching-card-bottom {
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.matching-card-bottom .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.matching-card-bottom p {
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+
+/* 11. Responsive design */
+
+@media (max-width: 1150px) {
+
+    .matching-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .match-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .match-summary-card {
+        padding: 18px;
+    }
+
+    .matching-card {
+        padding: 16px;
+    }
+
+    .match-explanation {
+        padding: 12px;
+    }
+
+    .criterion-row {
+        flex-wrap: wrap;
+    }
+
+    .criterion-content {
+        min-width: 100px;
+    }
+
+    .criterion-status {
+        margin-left: 37px;
+    }
+
+    .match-profile-note {
+        align-items: stretch;
+    }
+
+    .match-profile-note .btn {
+        width: 100%;
+    }
+
+}
