@@ -1,7 +1,60 @@
 
-<aside class="sidebar">
+<?php
 
-    <!-- InternConnect branding -->
+$role = $_SESSION['role'];
+
+$navigation = [
+
+    'student' => [
+
+        'student-profile' => 'My Profile',
+
+        'student-opportunities' =>
+            'Explore Opportunities'
+    ],
+
+    'organisation' => [
+
+        'organisation-profile' =>
+            'Organisation Profile',
+
+        'organisation-opportunities' =>
+            'My Opportunities'
+    ],
+
+    'cds' => [
+
+        'cds-organisations' =>
+            'Organisation Verification',
+
+        'cds-opportunities' =>
+            'Opportunity Verification'
+    ],
+
+    'admin' => []
+];
+
+$activePage = $page;
+
+if (in_array(
+    $page,
+    ['opportunity-create', 'opportunity-edit'],
+    true
+)) {
+
+    $activePage = 'organisation-opportunities';
+}
+
+if ($page === 'opportunity-details') {
+
+    $activePage = $role === 'student'
+        ? 'student-opportunities'
+        : 'organisation-opportunities';
+}
+
+?>
+
+<aside class="sidebar">
 
     <div class="brand">
 
@@ -27,11 +80,11 @@
     </span>
 
 
-    <!-- Role-based navigation -->
-
     <nav>
 
-        <a class="nav-link <?= $page === 'dashboard' ? 'active' : '' ?>"
+        <a class="nav-link <?= $activePage === 'dashboard'
+            ? 'active'
+            : '' ?>"
            href="index.php?page=dashboard">
 
             Overview
@@ -39,37 +92,24 @@
         </a>
 
 
-        <!-- Student navigation -->
+        <?php foreach (
+            $navigation[$role] ?? []
+            as $route => $label
+        ): ?>
 
-        <?php if ($_SESSION['role'] === 'student'): ?>
+            <a class="nav-link <?= $activePage === $route
+                ? 'active'
+                : '' ?>"
+               href="index.php?page=<?= e($route) ?>">
 
-            <a class="nav-link <?= $page === 'student-profile' ? 'active' : '' ?>"
-               href="index.php?page=student-profile">
-
-                My Profile
-
-            </a>
-
-        <?php endif; ?>
-
-
-        <!-- Host Organisation navigation -->
-
-        <?php if ($_SESSION['role'] === 'organisation'): ?>
-
-            <a class="nav-link <?= $page === 'organisation-profile' ? 'active' : '' ?>"
-               href="index.php?page=organisation-profile">
-
-                Organisation Profile
+                <?= e($label) ?>
 
             </a>
 
-        <?php endif; ?>
+        <?php endforeach; ?>
 
     </nav>
 
-
-    <!-- Sidebar bottom section -->
 
     <div class="sidebar-bottom">
 
@@ -79,8 +119,6 @@
 
         </p>
 
-
-        <!-- Secure logout form -->
 
         <form method="POST"
               action="index.php?page=logout">

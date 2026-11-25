@@ -1,0 +1,312 @@
+
+/* ======================================
+   INTERNCONNECT
+   Campus to Career
+   Opportunities Stylesheet
+====================================== */
+
+
+/* 1. Workspace headings */
+
+.workspace-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 28px 0 18px;
+}
+
+.workspace-heading h2 {
+    color: var(--primary);
+    font-size: 24px;
+    letter-spacing: -0.6px;
+    margin-bottom: 4px;
+}
+
+.workspace-heading p {
+    margin-bottom: 0;
+}
+
+
+/* 2. Opportunity cards */
+
+.opportunity-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.opportunity-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    transition: transform 0.2s,
+                box-shadow 0.2s;
+}
+
+.opportunity-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(35, 72, 61, 0.07);
+}
+
+.card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.card-heading h3,
+.card-heading p {
+    margin-bottom: 4px;
+}
+
+.opportunity-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--sage);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+}
+
+.opportunity-icon img {
+    width: 42px;
+    height: 42px;
+}
+
+.opportunity-card h3 {
+    color: var(--primary);
+    font-size: 19px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+}
+
+.organisation-name {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.deadline {
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: auto;
+}
+
+
+/* 3. Skill tags */
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 12px 0 20px;
+}
+
+.skill-tags span {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--sage);
+    color: var(--primary);
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+
+/* 4. Opportunity buttons */
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.card-actions .btn {
+    flex: 1;
+    font-size: 13px;
+    padding: 10px 14px;
+}
+
+.card-button {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.btn-danger {
+    background: #F8DEDE;
+    color: #8C3333;
+    border: 1px solid #E9BABA;
+}
+
+.btn-danger:hover {
+    background: #F0C9C9;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+/* 5. Opportunity details */
+
+.detail-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+}
+
+.detail-grid > div {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    overflow-wrap: anywhere;
+}
+
+.detail-grid span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.detail-grid strong {
+    display: block;
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.description-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* 6. CDS review cards */
+
+.review-card {
+    margin-bottom: 22px;
+    padding: 24px;
+}
+
+.review-card h4,
+.profile-panel h4 {
+    color: var(--primary);
+    margin: 20px 0 8px;
+}
+
+
+/* 7. Opportunity status colours */
+
+.status-approved {
+    background: var(--sage);
+    color: var(--primary);
+}
+
+.status-published {
+    background: #D4E8DF;
+    color: #23483D;
+}
+
+
+/* 8. Search and filtering */
+
+.search-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+}
+
+.search-grid > div {
+    min-width: 0;
+}
+
+.search-grid label {
+    margin-top: 0;
+}
+
+
+/* 9. Empty states */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.empty-icon {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    background: var(--sage);
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 20px;
+    margin: 0 auto 18px;
+}
+
+.empty-icon img {
+    width: 50px;
+    height: 50px;
+}
+
+
+/* 10. Responsive design */
+
+@media (max-width: 750px) {
+
+    .opportunity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .workspace-heading {
+        align-items: stretch;
+    }
+
+    .workspace-heading > .btn {
+        width: 100%;
+    }
+
+    .opportunity-card,
+    .review-card {
+        padding: 18px;
+    }
+
+    .card-actions {
+        flex-direction: column;
+    }
+
+}

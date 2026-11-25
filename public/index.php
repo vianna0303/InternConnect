@@ -3,18 +3,26 @@
 
 session_start();
 
+date_default_timezone_set('Africa/Nairobi');
+
 
 // Database connection
+
 require_once __DIR__
     . '/../app/config/database.php';
 
 
-// Security helpers
+// Helpers
+
 require_once __DIR__
     . '/../app/helpers/security.php';
 
+require_once __DIR__
+    . '/../app/helpers/opportunities.php';
+
 
 // Models
+
 require_once __DIR__
     . '/../app/models/User.php';
 
@@ -24,33 +32,57 @@ require_once __DIR__
 require_once __DIR__
     . '/../app/models/Organisation.php';
 
+require_once __DIR__
+    . '/../app/models/Opportunity.php';
+
+require_once __DIR__
+    . '/../app/models/Verification.php';
+
 
 // Controllers
+
 require_once __DIR__
     . '/../app/controllers/AuthController.php';
 
 require_once __DIR__
     . '/../app/controllers/ProfileController.php';
 
+require_once __DIR__
+    . '/../app/controllers/OpportunityController.php';
 
-// Authentication middleware
+require_once __DIR__
+    . '/../app/controllers/VerificationController.php';
+
+
+// Middleware
+
 require_once __DIR__
     . '/../app/middleware/auth.php';
 
 
-// Connect to the database
+// Database connection
+
 $pdo = Database::connect();
+
+// Keep database date comparisons in Kenya time
+$pdo->exec("SET time_zone = '+03:00'");
 
 
 // Initialise models
+
 $userModel = new User($pdo);
 
 $studentModel = new Student($pdo);
 
 $organisationModel = new Organisation($pdo);
 
+$opportunityModel = new Opportunity($pdo);
+
+$verificationModel = new Verification($pdo);
+
 
 // Initialise controllers
+
 $auth = new AuthController($userModel);
 
 $profileController = new ProfileController(
@@ -58,14 +90,32 @@ $profileController = new ProfileController(
     $organisationModel
 );
 
+$opportunityController = new OpportunityController(
+    $opportunityModel
+);
 
-// Determine the requested page
+$verificationController = new VerificationController(
+    $verificationModel,
+    $opportunityModel
+);
+
+
+// Determine requested page
+
 $page = $_GET['page'] ?? 'login';
+
+if (!is_string($page)) {
+
+    http_response_code(400);
+
+    exit('Invalid page request.');
+}
 
 $error = '';
 
 
-// Check whether the logged-in account is still active
+// Confirm account remains active
+
 if (!empty($_SESSION['user_id'])) {
 
     $account = $userModel->findById(
@@ -88,9 +138,11 @@ if (!empty($_SESSION['user_id'])) {
 
 
 // Application routes
+
 switch ($page) {
 
-    // Login page
+    // Authentication
+
     case 'login':
 
         if (!empty($_SESSION['user_id'])) {
@@ -109,7 +161,6 @@ switch ($page) {
         break;
 
 
-    // Registration page
     case 'register':
 
         if (!empty($_SESSION['user_id'])) {
@@ -128,7 +179,8 @@ switch ($page) {
         break;
 
 
-    // Role-based dashboards
+    // Dashboards
+
     case 'dashboard':
 
         requireLogin();
@@ -164,7 +216,8 @@ switch ($page) {
         break;
 
 
-    // Student profile
+    // Profile management
+
     case 'student-profile':
 
         requireRole('student');
@@ -174,7 +227,6 @@ switch ($page) {
         break;
 
 
-    // Organisation profile
     case 'organisation-profile':
 
         requireRole('organisation');
@@ -184,7 +236,79 @@ switch ($page) {
         break;
 
 
+    // Organisation opportunity management
+
+    case 'organisation-opportunities':
+
+        requireRole('organisation');
+
+        $opportunityController->organisationList();
+
+        break;
+
+
+    case 'opportunity-create':
+
+        requireRole('organisation');
+
+        $opportunityController->form(false);
+
+        break;
+
+
+    case 'opportunity-edit':
+
+        requireRole('organisation');
+
+        $opportunityController->form(true);
+
+        break;
+
+
+    // CDS verification
+
+    case 'cds-organisations':
+
+        requireRole('cds');
+
+        $verificationController->organisations();
+
+        break;
+
+
+    case 'cds-opportunities':
+
+        requireRole('cds');
+
+        $verificationController->opportunities();
+
+        break;
+
+
+    // Student discovery
+
+    case 'student-opportunities':
+
+        requireRole('student');
+
+        $opportunityController->studentList();
+
+        break;
+
+
+    // Shared opportunity details
+
+    case 'opportunity-details':
+
+        requireLogin();
+
+        $opportunityController->details();
+
+        break;
+
+
     // Logout
+
     case 'logout':
 
         requireLogin();
@@ -199,7 +323,8 @@ switch ($page) {
         break;
 
 
-    // Unknown page
+    // Unknown route
+
     default:
 
         http_response_code(404);
