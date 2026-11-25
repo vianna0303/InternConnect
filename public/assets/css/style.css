@@ -1,12 +1,32 @@
 
+/* ======================================
+   INTERNCONNECT
+   Campus to Career
+   Main Stylesheet
+====================================== */
+
+
+/* ======================================
+   1. COLOUR PALETTE
+====================================== */
+
 :root {
     --primary: #23483D;
     --sage: #DDE9D9;
     --ivory: #FAF8F2;
     --lavender: #EADCF0;
     --peach: #EBCDBD;
+    --rose: #F0D9DA;
     --text: #26332E;
+    --muted: #718078;
+    --border: #E1E5DC;
+    --white: #FFFFFF;
 }
+
+
+/* ======================================
+   2. GLOBAL STYLES
+====================================== */
 
 * {
     box-sizing: border-box;
@@ -14,47 +34,308 @@
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     background: var(--ivory);
     color: var(--text);
-}
-
-.welcome {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 30px;
-}
-
-.brand {
-    font-size: 24px;
-    font-weight: bold;
-    color: var(--primary);
-}
-
-.subtitle {
-    font-size: 12px;
-    letter-spacing: 3px;
-    margin-top: 12px;
-}
-
-h1 {
-    font-size: clamp(32px, 6vw, 48px);
-    color: var(--primary);
-    margin-bottom: 10px;
-}
-
-p {
     line-height: 1.6;
 }
 
-.status {
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: -1px;
+}
+
+.brand img {
+    width: 42px;
+    height: 42px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ======================================
+   3. AUTHENTICATION LAYOUT
+====================================== */
+
+.auth-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 45% 55%;
+}
+
+.auth-brand {
+    background: var(--primary);
+    color: var(--ivory);
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.brand-content {
+    max-width: 500px;
+    margin: auto 0;
+}
+
+.career-illustration {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 30px;
+}
+
+.auth-brand h1 {
+    font-size: clamp(36px, 4.5vw, 62px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin: 15px 0;
+}
+
+.auth-brand p {
+    max-width: 390px;
+    color: var(--sage);
+    font-size: 15px;
+}
+
+.auth-brand .eyebrow {
+    color: var(--sage);
+}
+
+.auth-brand small {
+    color: var(--sage);
+    font-size: 12px;
+}
+
+.brand-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.brand-tags span {
+    border: 1px solid #789487;
+    color: var(--sage);
+    border-radius: 30px;
+    padding: 5px 14px;
+    font-size: 12px;
+}
+
+
+/* ======================================
+   4. LOGIN AND REGISTRATION FORMS
+====================================== */
+
+.auth-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-form .eyebrow {
+    color: var(--muted);
+}
+
+.auth-form h2 {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+    color: var(--primary);
+    margin: 8px 0;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 15px 0 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--white);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    outline: none;
+}
+
+input::placeholder {
+    color: #929C95;
+    font-size: 13px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--sage);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+
+/* ======================================
+   5. PASSWORD VISIBILITY
+====================================== */
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* ======================================
+   6. BUTTONS
+====================================== */
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: #356454;
+}
+
+.auth-form .btn {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.auth-link {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.auth-link a {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.auth-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 35px;
+    padding-top: 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* ======================================
+   7. FEEDBACK MESSAGES
+====================================== */
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.error {
+    background: #F8DEDE;
+    color: #8C3333;
+}
+
+.success {
     background: var(--sage);
     color: var(--primary);
-    padding: 14px 24px;
-    border-radius: 12px;
-    margin-top: 25px;
+}
+
+
+/* ======================================
+   8. RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 750px) {
+
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-brand {
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .auth-brand h1 {
+        font-size: 34px;
+    }
+
+    .career-illustration {
+        max-width: 180px;
+        margin: 0 auto 15px;
+    }
+
+    .auth-content {
+        padding: 30px 20px;
+    }
+
+    .auth-form h2 {
+        font-size: 30px;
+    }
+
 }

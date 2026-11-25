@@ -1,0 +1,78 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 320 220">
+
+    <circle cx="160" cy="110" r="95"
+            fill="#FFFFFF" opacity=".04"/>
+
+    <path d="M65 110 Q105 15 160 120 T265 80"
+          fill="none"
+          stroke="#B6CCBA"
+          stroke-width="2"
+          stroke-dasharray="5 7"/>
+
+    <!-- Graduation cap -->
+    <g transform="translate(20 55) rotate(-10 45 40)">
+        <rect width="90" height="80"
+              rx="13" fill="#DDE9D9"/>
+
+        <path d="M15 32 L45 17 L75 32 L45 47 Z
+                 M25 39 V55 Q45 70 65 55 V39
+                 M75 32 V54"
+              stroke="#23483D"
+              stroke-width="3"
+              fill="none"
+              stroke-linejoin="round"/>
+    </g>
+
+    <!-- Professional profile -->
+    <g transform="translate(115 120) rotate(5 44 38)">
+        <rect width="88" height="76"
+              rx="13" fill="#EADCF0"/>
+
+        <circle cx="32" cy="27" r="9"
+                fill="none"
+                stroke="#23483D"
+                stroke-width="2.5"/>
+
+        <path d="M16 52 V47 Q32 31 48 47 V52
+                 M55 24 H73
+                 M55 34 H73
+                 M55 44 H68"
+              stroke="#23483D"
+              stroke-width="2.5"
+              fill="none"
+              stroke-linecap="round"/>
+    </g>
+
+    <!-- Career briefcase -->
+    <g transform="translate(215 25) rotate(10 45 40)">
+        <rect width="90" height="80"
+              rx="13" fill="#EBCDBD"/>
+
+        <rect x="18" y="28" width="54"
+              height="35" rx="5"
+              stroke="#23483D"
+              stroke-width="3"
+              fill="none"/>
+
+        <path d="M35 28 V20 H55 V28
+                 M18 40 Q45 53 72 40
+                 M41 44 H49 V51 H41 Z"
+              stroke="#23483D"
+              stroke-width="2.5"
+              fill="none"/>
+    </g>
+
+    <!-- Decorative sparkles -->
+    <g stroke="#EBCDBD"
+       stroke-width="2"
+       stroke-linecap="round">
+
+        <path d="M153 25 V39 M146 32 H160"/>
+        <path d="M265 145 V159 M258 152 H272"/>
+        <path d="M40 175 V185 M35 180 H45"/>
+
+    </g>
+
+</svg>
