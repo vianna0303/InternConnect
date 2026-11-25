@@ -1,7 +1,7 @@
 
 <?php
 
-$role = $_SESSION['role'];
+$currentUserRole = $_SESSION['role'];
 
 $navigation = [
 
@@ -44,7 +44,14 @@ $navigation = [
             'Placement Summaries'
     ],
 
-    'admin' => []
+    'admin' => [
+
+        'admin-users' =>
+            'User Accounts',
+
+        'admin-create-cds' =>
+            'Create CDS Account'
+    ]
 ];
 
 $activePage = $page;
@@ -71,7 +78,7 @@ if ($page === 'opportunity-details') {
         'admin' => 'dashboard'
     ];
 
-    $activePage = $detailRoutes[$role]
+    $activePage = $detailRoutes[$currentUserRole]
         ?? 'dashboard';
 }
 
@@ -122,7 +129,7 @@ if ($page === 'applicant') {
         </a>
 
         <?php foreach (
-            $navigation[$role] ?? []
+            $navigation[$currentUserRole] ?? []
             as $route => $label
         ): ?>
 

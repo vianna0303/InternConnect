@@ -32,6 +32,9 @@
     <link rel="stylesheet"
           href="assets/css/applications.css">
 
+          <link rel="stylesheet" href="assets/css/admin.css">
+
+        
 </head>
 
 <body>

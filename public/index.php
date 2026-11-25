@@ -44,6 +44,8 @@ require_once __DIR__
 require_once __DIR__
     . '/../app/models/Application.php';
 
+require_once __DIR__
+    . '/../app/models/Admin.php';
 
 // Services
 
@@ -71,6 +73,8 @@ require_once __DIR__
 require_once __DIR__
     . '/../app/controllers/ApplicationController.php';
 
+require_once __DIR__
+    . '/../app/controllers/AdminController.php';
 
 // Middleware
 
@@ -99,6 +103,7 @@ $verificationModel = new Verification($pdo);
 
 $applicationModel = new Application($pdo);
 
+$adminModel = new Admin($pdo);
 
 // Initialise services
 
@@ -132,6 +137,9 @@ $applicationController = new ApplicationController(
     $applicationModel
 );
 
+$adminController = new AdminController(
+    $adminModel
+);
 
 // Determine requested page
 
@@ -417,6 +425,20 @@ switch ($page) {
 
         break;
 
+    case 'admin-users':
+    requireRole('admin');
+    $adminController->users();
+    break;
+
+case 'admin-create-cds':
+    requireRole('admin');
+    $adminController->createCds();
+    break;
+
+case 'admin-user-status':
+    requireRole('admin');
+    $adminController->updateStatus();
+    break;    
 
     // Unknown page
 
